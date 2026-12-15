@@ -1,163 +1,868 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portofolio NobleCompanion</title>
-    <!-- Tailwind CSS via CDN (tetap dipakai agar rapi tapi simpel) -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        /* Style tambahan yang sangat minimalis */
-        body {
-            background-color: #111; /* Hitam pekat biasa */
-            color: #ddd; /* Abu-abu terang */
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
-        .card {
-            background-color: #1a1a1a; /* Abu gelap */
-            border: 1px solid #333; /* Garis tepi tipis abu-abu */
-            padding: 1.5rem;
-            border-radius: 8px;
-            margin-bottom: 1rem;
-        }
-        h1, h2, h3 {
-            color: white;
-        }
-        a.button {
-            display: inline-block;
-            background-color: #333;
-            color: white;
-            padding: 10px 20px;
-            text-decoration: none;
-            border-radius: 6px;
-            margin-right: 10px;
-            margin-top: 10px;
-        }
-        a.button:hover {
-            background-color: #444;
-        }
-        img {
-            max-width: 100%;
-            border-radius: 8px;
-            border: 1px solid #333;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio NobleCompanion — ilhamZen</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #121216;
+      --surface-hover: #18181d;
+      --border: #27272a;
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.12);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.12);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.12);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* NAVIGASI ATAS */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 9, 11, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 60px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    /* HERO SECTION */
+    .hero {
+      padding: 64px 0 48px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--text-main);
+      color: var(--bg);
+      border-color: var(--text-main);
+    }
+
+    .btn-primary:hover {
+      background: #e4e4e7;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text-main);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: #3f3f46;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+      object-fit: cover;
+      background: #18181b;
+    }
+
+    .caption {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    /* SECTION UMUM */
+    section {
+      padding: 40px 0;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    /* STATISTIK BENTO 4 KOTAK */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: border-color 0.2s ease;
+    }
+
+    .stat-card:hover {
+      border-color: #3f3f46;
+    }
+
+    .stat-val {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .stat-detail {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* DIAGRAM ALUR KODE (FLOWCHART HTML/CSS) */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .flow-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      position: relative;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .flow-step:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .step-num {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .flow-step h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .flow-step p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* PIPELINE TRAINING LOKAL */
+    .pipeline-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .pipeline-info h3 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .pipeline-info p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      max-width: 680px;
+    }
+
+    /* CATATAN JUJUR (2 KARTU) */
+    .honest-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .card-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .tag-rose {
+      background: var(--rose-soft);
+      color: var(--rose);
+    }
+
+    .tag-emerald {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    .card-box h3 {
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+    }
+
+    .card-box ul {
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .card-box li {
+      margin-bottom: 10px;
+    }
+
+    .card-box strong {
+      color: var(--text-main);
+    }
+
+    .card-box p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+
+    /* GALERI SCREENSHOT */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .gallery-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-3px);
+      border-color: #52525b;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+      background: #18181b;
+    }
+
+    .gallery-text {
+      padding: 14px 16px;
+    }
+
+    .gallery-text h4 {
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .gallery-text p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      margin-top: 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* MODAL POPUP (DOWNLOAD & ZOOM GAMBAR) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #141418;
+      border: 1px solid #3f3f46;
+      border-radius: 18px;
+      max-width: 640px;
+      width: 100%;
+      padding: 24px;
+      position: relative;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.2rem;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      color: var(--text-main);
+      border-color: #52525b;
+    }
+
+    .download-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .dl-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .dl-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .dl-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .dl-card h4 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .dl-card p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .dl-action {
+      display: block;
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .dl-card.recommended .dl-action {
+      background: var(--accent);
+      color: #09090b;
+      border-color: var(--accent);
+    }
+
+    /* LIGHTBOX IMAGE */
+    .lightbox-img {
+      max-width: 90vw;
+      max-height: 82vh;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    /* RESPONSIVE HP */
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 40px;
+      }
+      .stats-grid,
+      .flow-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .honest-grid,
+      .gallery-grid,
+      .download-options {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid,
+      .flow-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
-<body class="p-6 md:p-12 max-w-4xl mx-auto">
+<body>
 
-    <!-- HEADER SEDERHANA -->
-    <header class="mb-10 text-center">
-        <p class="text-sm text-gray-500 mb-2">Eksperimen Plugin Minecraft (Sudah Selesai)</p>
-        <h1 class="text-3xl font-bold mb-4">NobleCompanion</h1>
-        <p class="text-gray-400 max-w-xl mx-auto">
-            Ini adalah proyek iseng saya membuat AI lokal untuk Minecraft Paper/Purpur. 
-            Tujuannya cuma mau buktiin kalau AI bisa jalan offline tanpa internet di server game.
+  <!-- BAGIAN 1: NAVIGASI ATAS -->
+  <nav>
+    <div class="container nav-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>ilhamZen // Portofolio</span>
+      </div>
+      <div class="nav-links">
+        <a href="#cara-kerja">Cara Kerja</a>
+        <a href="#catatan-jujur">Catatan Jujur</a>
+        <a href="#galeri">Screenshot</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- BAGIAN 2: HEADER / HERO SECTION -->
+    <section class="hero">
+      <div>
+        <div class="badge">Eksperimen R&amp;D Selesai • 100% Offline AI</div>
+        <h1>NobleCompanion</h1>
+        <p class="hero-desc">
+          Eksperimen membuat pendamping AI lokal untuk server Minecraft (Paper / Purpur 26.3, Java 25).
+          Dirancang untuk membuktikan bahwa pengambilan keputusan cerdas bisa berjalan mandiri tanpa internet dan tanpa API berbayar.
         </p>
-        
-        <div class="mt-6 flex justify-center flex-wrap">
-            <a href="https://github.com/ilhamZen/Noblecompanion" target="_blank" class="button">Lihat Kode di GitHub</a>
-            <a href="https://github.com/ilhamZen/Noblecompanion/releases" target="_blank" class="button">Download File (.jar)</a>
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" onclick="openDownloadModal()">
+            Download File (.jar)
+          </button>
+          <a href="https://github.com/ilhamZen/ilhamZen.github.io" target="_blank" rel="noopener" class="btn btn-secondary">
+            Lihat Kode di GitHub
+          </a>
         </div>
-    </header>
+      </div>
 
-    <!-- GAMBAR UTAMA -->
-    <section class="mb-10">
-        <img src="screenshots/pip_allay.png" alt="Tampilan Pip di Game" class="mx-auto shadow-lg">
-        <p class="text-center text-xs text-gray-600 mt-2">Tampilan karakter Pip (Allay) di dalam game</p>
+      <div class="hero-card">
+        <img src="screenshots/pip_allay.png" alt="Tampilan karakter Pip (Allay) di dalam game" />
+        <p class="caption">Karakter Pip (Allay) dengan kontrol kecepatan terbang kustom di dalam game</p>
+      </div>
     </section>
 
-    <!-- STATISTIK SEDERHANA -->
-    <section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
-        <div class="card text-center">
-            <div class="text-2xl font-bold text-white">71rb</div>
-            <div class="text-xs text-gray-500">Parameter AI</div>
+    <!-- BAGIAN 3: KARTU STATISTIK & BENCHMARK -->
+    <section>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-val">&lt; 1 ms</div>
+          <div class="stat-label">Kecepatan Mikir</div>
+          <div class="stat-detail">Inferensi World Policy MLP lokal (uji GPU Quadro T1000)</div>
         </div>
-        <div class="card text-center">
-            <div class="text-2xl font-bold text-white">&lt; 1ms</div>
-            <div class="text-xs text-gray-500">Kecepatan Mikir</div>
+        <div class="stat-card">
+          <div class="stat-val">70 Input</div>
+          <div class="stat-label">Sensor Dunia</div>
+          <div class="stat-detail">34 fitur kondisi pemain + 36 memori riwayat aksi</div>
         </div>
-        <div class="card text-center">
-            <div class="text-2xl font-bold text-white">20 TPS</div>
-            <div class="text-xs text-gray-500">Server Tetap Lancar</div>
+        <div class="stat-card">
+          <div class="stat-val">20.00 TPS</div>
+          <div class="stat-label">Server Tetap Lancar</div>
+          <div class="stat-detail">Proses bicara berjalan terpisah (Async Thread) di localhost</div>
         </div>
-        <div class="card text-center">
-            <div class="text-2xl font-bold text-white">Offline</div>
-            <div class="text-xs text-gray-500">Tanpa Internet</div>
+        <div class="stat-card">
+          <div class="stat-val">AES-256</div>
+          <div class="stat-label">100% Offline</div>
+          <div class="stat-detail">Bobot model terenkripsi GCM + PBKDF2 200rb iterasi</div>
         </div>
+      </div>
     </section>
 
-    <!-- PENJELASAN CARA KERJA -->
-    <section class="mb-10">
-        <h2 class="text-xl font-bold mb-4 border-b border-gray-800 pb-2">Cara Kerjanya</h2>
-        <div class="grid md:grid-cols-2 gap-6">
-            <div class="card">
-                <h3 class="font-bold mb-2">1. Otak Dunia (World Model)</h3>
-                <p class="text-sm text-gray-400">
-                    AI ini membaca data game setiap detik (seperti nyawa player, posisi zombie, cahaya). 
-                    Dari data itu, dia memutuskan mau ngapain (misal: heal, kabur, atau diam).
-                </p>
-            </div>
-            <div class="card">
-                <h3 class="font-bold mb-2">2. Otak Bicara (Speech Model)</h3>
-                <p class="text-sm text-gray-400">
-                    Menggunakan model kecil (SmolLM) yang sudah dilatih supaya bisa ngomong singkat. 
-                    Dia punya kepribadian tsundere (galak tapi perhatian), tapi ya namanya juga AI kecil, kadang masih aneh.
-                </p>
-            </div>
+    <!-- BAGIAN 4: CARA KERJA (DIAGRAM ALUR KODE HTML/CSS) -->
+    <section id="cara-kerja">
+      <h2 class="section-title">Cara Kerja Dual-Brain AI</h2>
+      <p class="section-sub">
+        Sistem memisahkan antara "otak yang bertindak" dan "otak yang berbicara" agar kegagalan pada satu bagian tidak merusak bagian lainnya.
+      </p>
+
+      <div class="flow-grid">
+        <div class="flow-step">
+          <span class="step-num">01 • SENSOR</span>
+          <h3>Pembacaan Dunia</h3>
+          <p>Setiap 1 detik, <code>WorldSensor</code> membaca 34 kondisi sekitar seperti darah, bahaya monster, cahaya, dan tingkat kepercayaan.</p>
         </div>
+        <div class="flow-step">
+          <span class="step-num">02 • WORLD POLICY</span>
+          <h3>Otak Pengambil Aksi</h3>
+          <p>Model MLP (int8 ONNX) memilih 1 dari 18 aksi. Jika darurat, aturan <em>Hard Safety Floor</em> langsung mengambil alih prioritas.</p>
+        </div>
+        <div class="flow-step">
+          <span class="step-num">03 • VOICE ENGINE</span>
+          <h3>Otak Bicara &amp; Emosi</h3>
+          <p>Model SmolLM2 (135M) merangkai kalimat tsundere singkat berdasarkan 592 kondisi, dilengkapi 187 fakta wiki agar tidak mengarang.</p>
+        </div>
+        <div class="flow-step">
+          <span class="step-num">04 • EKSEKUSI</span>
+          <h3>Aksi &amp; Animasi</h3>
+          <p>Efek ramuan, partikel, dan gerakan terbang dijalankan secara <em>asynchronous</em> tanpa mengganggu kinerja utama server.</p>
+        </div>
+      </div>
+
+      <div class="pipeline-box">
+        <div class="pipeline-info">
+          <h3>Dilatih Secara Lokal (Local Training Pipeline)</h3>
+          <p>
+            Model AI tidak diambil jadi dari internet, melainkan dilatih sendiri secara lokal menggunakan skrip Python, diekspor ke format ONNX, dan diintegrasikan ke Java 25. Seluruh kode pelatihannya tersedia terbuka.
+          </p>
+        </div>
+        <a href="https://github.com/ilhamZen/ilhamZen.github.io/tree/main/ml" target="_blank" rel="noopener" class="btn btn-secondary">
+          Lihat Folder Training (ml/)
+        </a>
+      </div>
     </section>
 
-    <!-- BAGIAN JUJUR: KEKURANGAN & FITUR FAVORIT -->
-    <section class="mb-10 bg-[#151515] p-6 rounded-lg border border-dashed border-gray-700">
-        <h2 class="text-xl font-bold mb-4 text-yellow-500">Catatan Jujur (Kekurangan & Kelebihan)</h2>
-        
-        <div class="space-y-4 text-sm leading-relaxed text-gray-300">
+    <!-- BAGIAN 5: CATATAN JUJUR (KEKURANGAN & KELEBIHAN) -->
+    <section id="catatan-jujur">
+      <h2 class="section-title">Catatan Jujur Eksperimen</h2>
+      <p class="section-sub">
+        Proyek ini diarsipkan setelah tujuan riset tercapai. Berikut evaluasi apa adanya dari hasil pengujian langsung di server lokal.
+      </p>
+
+      <div class="honest-grid">
+        <div class="card-box">
+          <span class="tag-pill tag-rose">Kekurangan &amp; Bug Ditemukan</span>
+          <h3>Keterbatasan Teknis di Lapangan</h3>
+          <ul>
+            <li>
+              <strong>Spam Suara Saat Panik:</strong> Ketika kondisi bahaya memicu penolakan sembuh atau rasa kesal, suara <code>entity.ghast.hurt</code> berbunyi berulang tiap detik karena urutan pengecekan <em>cooldown</em> di scheduler berada setelah eksekusi suara.
+            </li>
+            <li>
+              <strong>Terbang Muter-Muter:</strong> Saya mematikan <em>pathfinder</em> bawaan Minecraft dan memakai kontroler kecepatan orbit sendiri, sehingga Pip sering melingkar di sekitar pemain dan belum bisa menghindari tembok.
+            </li>
+            <li>
+              <strong>Dialog Masih Kaku:</strong> Ukuran model lokal yang kecil membuat variasi kalimatnya terbatas dan sesekali harus ditahan oleh filter kata agar tetap sesuai karakter.
+            </li>
+          </ul>
+        </div>
+
+        <div class="card-box">
+          <span class="tag-pill tag-emerald">Fitur Favorit &amp; Hasil Positif</span>
+          <h3>Momen Penyelamatan Otomatis</h3>
+          <p>
+            Di balik semua bug di atas, fitur paling memuaskan adalah mekanisme <strong>Hard Safety Floor</strong> pada sistem keputusan darurat.
+          </p>
+          <p>
+            Saat darah pemain turun kritis <strong>di bawah 20%</strong> (atau <strong>di bawah 35%</strong> ketika sedang dikepung monster), Pip otomatis memberikan bantuan sesuai situasi: efek <strong>Regeneration II &amp; Resistance</strong> saat ada monster, <strong>Absorption II</strong> saat bersama teman, atau menjatuhkan makanan saat sendirian.
+          </p>
+          <p>
+            Selain itu, perintah <code>/pip why</code> berhasil dibuat untuk melacak alasan setiap keputusan AI secara transparan di dalam chat.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 6: GALERI SCREENSHOT UJI COBA -->
+    <section id="galeri">
+      <h2 class="section-title">Screenshot Uji Coba</h2>
+      <p class="section-sub">Klik gambar untuk memperbesar tampilan hasil pengujian di server lokal.</p>
+
+      <div class="gallery-grid">
+        <div class="gallery-item" onclick="openLightbox('screenshots/pip_chat.png', 'Deteksi Konteks Chat')">
+          <img src="screenshots/pip_chat.png" alt="Chat Pip di Minecraft" />
+          <div class="gallery-text">
+            <h4>Deteksi Konteks Chat</h4>
+            <p>Pip menyapa otomatis saat mendeteksi pemain berjalan sendirian.</p>
+          </div>
+        </div>
+
+        <div class="gallery-item" onclick="openLightbox('screenshots/pip_ghast_tps.png', 'Pengujian Performa Server')">
+          <img src="screenshots/pip_ghast_tps.png" alt="Benchmark TPS Server" />
+          <div class="gallery-text">
+            <h4>Pengujian Performa (20.00 TPS)</h4>
+            <p>Server tetap stabil di 20 TPS saat AI memproses kondisi lingkungan.</p>
+          </div>
+        </div>
+
+        <div class="gallery-item" onclick="openLightbox('screenshots/pip_wheat_field.png', 'Uji Coba Mode Survival')">
+          <img src="screenshots/pip_wheat_field.png" alt="Pip menemani di ladang gandum" />
+          <div class="gallery-text">
+            <h4>Uji Coba Mode Survival</h4>
+            <p>Pengujian pendampingan saat aktivitas farming di server lokal.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BAGIAN 7: FOOTER -->
+  <footer>
+    <div class="container">
+      <p>Dibuat oleh <strong>ilhamZen</strong> sebagai bahan eksplorasi rekayasa Java &amp; Local AI.</p>
+      <p style="margin-top: 6px;">
+        Repositori Terbuka: <a href="https://github.com/ilhamZen/ilhamZen.github.io" target="_blank" rel="noopener">github.com/ilhamZen/ilhamZen.github.io</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- MODAL PILIHAN DOWNLOAD (.JAR) -->
+  <div id="downloadModal" class="modal-backdrop" onclick="closeDownloadModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Pilih Versi Rilis Plugin (v1.0.0)</h3>
+        <button type="button" class="close-btn" onclick="closeDownloadModal()" aria-label="Tutup">&times;</button>
+      </div>
+      <p style="font-size: 0.88rem; color: var(--text-muted);">
+        Silakan pilih paket berkas <code>.jar</code> yang sesuai dengan kebutuhan server Paper / Purpur 26.3 Anda.
+      </p>
+
+      <div class="download-options">
+        <!-- OPSI 1: FAT JAR -->
+        <div class="dl-card recommended">
+          <div>
+            <span class="dl-badge" style="background: var(--accent-soft); color: var(--accent);">Rekomendasi • ~281 MB</span>
+            <h4>NobleCompanion-fat.jar</h4>
             <p>
-                Saya harus jujur soal hasil akhirnya. 
-                <strong>Kekurangan yang ada pada dalam plugins ini adalah AI-nya kadang terlalu kaku dalam berbicara.</strong> 
-                Terus yang paling parah, 
-                <strong>saat AI-nya panik disaat pemain dikepung zombie atau dalam bahaya, AI akan mulai berisik dengan berteriak 'minecraft:entity.ghast.hurt' berkali-kali, dan itu mengganggu banget.</strong>
+              Paket lengkap (All-in-One). Sudah termasuk pustaka native ONNX Runtime di dalamnya. Tinggal taruh di folder <code>plugins/</code> dan langsung jalan.
             </p>
-            
-            <p>
-                Selain itu, 
-                <strong>AI-nya tidak pernah mengikuti pemain.</strong> Entah kenapa, saya sudah coba memperbaiki kodingan pathfinding-nya tapi hasilnya nihil. Dia lebih suka diam di tempat atau terbang muter-muter sendiri.
-            </p>
-
-            <hr class="border-gray-800 my-4">
-
-            <p>
-                Tapi dibalik semua kekurangan itu, 
-                <strong>ada fitur yang aku suka dari plugins ini! Yaitu AI akan memberikan bantuan seperti effect kepada player saat darah di bawah 30%.</strong> 
-                Jadi pas kita sekarat, dia bakal otomatis kasih Regeneration atau Absorption biar kita gak mati. Itu momen yang bikin ngerasa "wah, dia peduli juga ternyata".
-            </p>
+          </div>
+          <a href="https://github.com/ilhamZen/ilhamZen.github.io/releases/download/v1.0.0/NobleCompanion-fat.jar" class="dl-action">
+            Unduh Fat JAR (281 MB)
+          </a>
         </div>
-    </section>
 
-    <!-- GALERI SCREENSHOT -->
-    <section class="mb-10">
-        <h2 class="text-xl font-bold mb-4">Screenshot Uji Coba</h2>
-        <div class="grid md:grid-cols-3 gap-4">
-            <div>
-                <img src="screenshots/pip_chat.png" alt="Chat">
-                <p class="text-xs text-gray-500 mt-1">Lagi ngobrol (kadang nyambung, kadang enggak)</p>
-            </div>
-            <div>
-                <img src="screenshots/pip_ghast_tps.png" alt="TPS">
-                <p class="text-xs text-gray-500 mt-1">Server tetap 20 TPS meski AI mikir</p>
-            </div>
-            <div>
-                <img src="screenshots/pip_wheat_field.png" alt="Field">
-                <p class="text-xs text-gray-500 mt-1">Lagi nemenin farming (kalau mau ngikut)</p>
-            </div>
+        <!-- OPSI 2: SLIM JAR -->
+        <div class="dl-card">
+          <div>
+            <span class="dl-badge" style="background: var(--emerald-soft); color: var(--emerald);">Ringan • ~85.3 MB</span>
+            <h4>NobleCompanion-slim.jar</h4>
+            <p>
+              Paket ringan (Core Only) tanpa bundel penuh runtime lintas platform. Cocok jika dependensi pustaka sudah tersedia terpisah.
+            </p>
+          </div>
+          <a href="https://github.com/ilhamZen/ilhamZen.github.io/releases/download/v1.0.0/NobleCompanion-slim.jar" class="dl-action">
+            Unduh Slim JAR (85.3 MB)
+          </a>
         </div>
-    </section>
+      </div>
+    </div>
+  </div>
 
-    <!-- FOOTER -->
-    <footer class="text-center text-xs text-gray-600 py-6 border-t border-gray-900">
-        <p>Dibuat oleh ilhamZen sebagai bahan belajar coding Java & AI.</p>
-        <p class="mt-1">Kode sumber terbuka di GitHub: <a href="https://github.com/ilhamZen/Noblecompanion" class="underline hover:text-white">ilhamZen/Noblecompanion</a></p>
-    </footer>
+  <!-- MODAL ZOOM GAMBAR -->
+  <div id="lightboxModal" class="modal-backdrop" onclick="closeLightbox()">
+    <img id="lightboxImg" class="lightbox-img" src="" alt="Pratinjau Gambar" />
+  </div>
 
+  <!-- JAVASCRIPT SEDERHANA UNTUK MODAL -->
+  <script>
+    function openDownloadModal() {
+      document.getElementById('downloadModal').classList.add('active');
+    }
+
+    function closeDownloadModal(event) {
+      if (!event || event.target.id === 'downloadModal') {
+        document.getElementById('downloadModal').classList.remove('active');
+      }
+    }
+
+    function openLightbox(src, altText) {
+      const img = document.getElementById('lightboxImg');
+      img.src = src;
+      img.alt = altText;
+      document.getElementById('lightboxModal').classList.add('active');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.remove('active');
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeDownloadModal();
+        closeLightbox();
+      }
+    });
+  </script>
 </body>
 </html>
