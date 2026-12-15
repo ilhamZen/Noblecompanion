@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NobleCompanion - R&D Portfolio</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Konfigurasi Tema Custom (Warna & Font) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#09090b', // Latar belakang sangat gelap
+                        card: '#18181b',       // Warna dasar kartu
+                        border: '#27272a',     // Garis tepi tipis
+                        accent: '#22d3ee',     // Cyan untuk aksen teknologi
+                        accentHover: '#06b6d4' // Cyan lebih gelap untuk hover
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts untuk tampilan yang lebih premium -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS Tambahan untuk efek kaca dan animasi */
+        body {
+            background-color: #09090b;
+            color: #e4e4e7;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .glass-card {
+            background: rgba(24, 24, 27, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid #27272a;
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: #22d3ee;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px -10px rgba(34, 211, 238, 0.15);
+        }
+
+        /* Animasi Modal Popup */
+        .modal {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease;
+        }
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-accent selection:text-black">
+
+    <!-- CONTAINER UTAMA -->
+    <main class="max-w-6xl mx-auto px-4 py-12 md:py-20">
+
+        <!-- BAGIAN 1: HEADER / HERO SECTION -->
+        <header class="mb-16 text-center md:text-left">
+            <!-- Lencana Status -->
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-mono text-accent mb-6">
+                <span class="relative flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
+                </span>
+                ARCHIVED R&D PROTOTYPE • 100% OFFLINE AI
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-10 items-center">
+                <!-- Teks Judul -->
+                <div>
+                    <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-white mb-4">
+                        Noble<span class="text-accent">Companion</span>
+                    </h1>
+                    <p class="text-lg text-zinc-400 leading-relaxed mb-8">
+                        Dual-Brain Local AI Engine untuk Minecraft (Paper/Purpur 26.3 & Java 25) yang berjalan mandiri tanpa internet dan tanpa API berbayar.
+                    </p>
+                    
+                    <!-- Tombol Aksi -->
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="https://github.com/ilhamZen/ilham-portofolio-mungkin" target="_blank" 
+                           class="px-6 py-3 bg-accent text-black font-semibold rounded-lg hover:bg-accentHover transition-colors text-center">
+                           Lihat Kode di GitHub
+                        </a>
+                        <button class="px-6 py-3 bg-zinc-900 border border-zinc-700 text-zinc-300 font-medium rounded-lg hover:border-accent hover:text-white transition-colors">
+                           Unduh Rilis (.jar)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Gambar Utama -->
+                <div class="relative group">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-accent to-emerald-500 rounded-xl blur opacity-20 group-hover:opacity-40 transition duration-500"></div>
+                    <img src="screenshots/pip_allay.png" alt="Pip Allay Character" 
+                         class="relative rounded-xl border border-zinc-800 shadow-2xl w-full object-cover">
+                </div>
+            </div>
+        </header>
+
+        <!-- BAGIAN 2: BENTO GRID STATISTIK -->
+        <section class="mb-16">
+            <h2 class="text-2xl font-bold text-white mb-8 flex items-center gap-2">
+                <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                Benchmark & Spesifikasi
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Kotak 1: Parameter -->
+                <div class="glass-card p-6 rounded-xl">
+                    <div class="text-zinc-500 text-sm font-mono mb-2">Total Parameters</div>
+                    <div class="text-3xl font-bold text-white">71.401</div>
+                    <div class="text-xs text-zinc-400 mt-2">12.390 World Model + 59.011 Speech Model</div>
+                </div>
+
+                <!-- Kotak 2: Kecepatan -->
+                <div class="glass-card p-6 rounded-xl">
+                    <div class="text-zinc-500 text-sm font-mono mb-2">Inference Speed</div>
+                    <div class="text-3xl font-bold text-accent">&lt; 1 ms</div>
+                    <div class="text-xs text-zinc-400 mt-2">~60 token/detik di GPU 4 GB VRAM</div>
+                </div>
+
+                <!-- Kotak 3: Stabilitas -->
+                <div class="glass-card p-6 rounded-xl">
+                    <div class="text-zinc-500 text-sm font-mono mb-2">Server Stability</div>
+                    <div class="text-3xl font-bold text-emerald-400">20.00 TPS</div>
+                    <div class="text-xs text-zinc-400 mt-2">~3.13 ms MSPT (Asynchronous)</div>
+                </div>
+
+                <!-- Kotak 4: Keamanan -->
+                <div class="glass-card p-6 rounded-xl">
+                    <div class="text-zinc-500 text-sm font-mono mb-2">Security Protocol</div>
+                    <div class="text-3xl font-bold text-white">AES-256</div>
+                    <div class="text-xs text-zinc-400 mt-2">Enkripsi Bobot In-Memory & 100% Offline</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN 3: ARSITEKTUR DUAL-BRAIN -->
+        <section class="mb-16">
+            <h2 class="text-2xl font-bold text-white mb-8">Arsitektur Dual-Brain</h2>
+            
+            <!-- Diagram Arsitektur (Klik untuk Zoom) -->
+            <div class="mb-8 cursor-pointer group" onclick="openModal('screenshots/pip_architecture.png')">
+                <div class="relative overflow-hidden rounded-xl border border-zinc-800">
+                    <img src="screenshots/pip_architecture.png" alt="Diagram Arsitektur" class="w-full transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span class="text-white font-medium flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                            Klik untuk memperbesar diagram
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Penjelasan Dua Otak -->
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Otak 1 -->
+                <div class="glass-card p-6 rounded-xl border-l-4 border-l-accent">
+                    <h3 class="text-xl font-bold text-white mb-3">Otak 1: World Model (INT8 ONNX)</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed">
+                        Membaca 66–70 telemetri dunia nyata tiap detik untuk memilih 18 aksi otonom (penyembuhan, mundur taktis, peringatan tenggelam) dilengkapi <span class="text-accent">safety floor</span> darurat.
+                    </p>
+                </div>
+
+                <!-- Otak 2 -->
+                <div class="glass-card p-6 rounded-xl border-l-4 border-l-emerald-500">
+                    <h3 class="text-xl font-bold text-white mb-3">Otak 2: Speech & Emotion Engine</h3>
+                    <p class="text-zinc-400 text-sm leading-relaxed">
+                        Menggunakan 32 output heads dan 8 suasana hati untuk merangkai kalimat responsif secara dinamis di atas 144 kerangka aman tata bahasa (FP32 ONNX).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN 4: GALERI UJI COBA (IN-GAME) -->
+        <section class="mb-16">
+            <h2 class="text-2xl font-bold text-white mb-8">Galeri Uji Coba In-Game</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Kartu Galeri 1 -->
+                <div class="glass-card rounded-xl overflow-hidden group">
+                    <div class="aspect-video overflow-hidden cursor-pointer" onclick="openModal('screenshots/pip_chat.png')">
+                        <img src="screenshots/pip_chat.png" alt="Chat Context" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <div class="p-4">
+                        <h4 class="text-white font-semibold mb-1">Deteksi Konteks Proaktif</h4>
+                        <p class="text-xs text-zinc-500">Pip menyapa otomatis saat mendeteksi pemain berjalan sendirian.</p>
+                    </div>
+                </div>
+
+                <!-- Kartu Galeri 2 -->
+                <div class="glass-card rounded-xl overflow-hidden group">
+                    <div class="aspect-video overflow-hidden cursor-pointer" onclick="openModal('screenshots/pip_ghast_tps.png')">
+                        <img src="screenshots/pip_ghast_tps.png" alt="TPS Benchmark" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <div class="p-4">
+                        <h4 class="text-white font-semibold mb-1">Benchmark Server</h4>
+                        <p class="text-xs text-zinc-500">Beban AI berjalan asynchronous menjaga server tetap 20.00 TPS.</p>
+                    </div>
+                </div>
+
+                <!-- Kartu Galeri 3 -->
+                <div class="glass-card rounded-xl overflow-hidden group">
+                    <div class="aspect-video overflow-hidden cursor-pointer" onclick="openModal('screenshots/pip_wheat_field.png')">
+                        <img src="screenshots/pip_wheat_field.png" alt="Survival Mode" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <div class="p-4">
+                        <h4 class="text-white font-semibold mb-1">Integrasi Gameplay</h4>
+                        <p class="text-xs text-zinc-500">Pengujian pada mode survival dengan indikator stamina dan sistem RPG.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN 5: CATATAN KEJUJURAN & FOOTER -->
+        <footer class="border-t border-zinc-800 pt-10 pb-6">
+            <div class="glass-card p-6 rounded-xl mb-8 bg-zinc-900/50">
+                <h3 class="text-lg font-bold text-white mb-2">Catatan Eksperimen R&D</h3>
+                <p class="text-sm text-zinc-400 leading-relaxed">
+                    Proyek ini berhasil membuktikan bahwa AI lokal terenkripsi dapat berjalan di bawah 1 ms inferensi time. Namun, perlu dicatat bahwa ukuran model speech sebesar 59K parameter masih memiliki keterbatasan dalam variasi kosakata kompleks dibandingkan model cloud besar. Ini adalah fondasi untuk pengembangan "TinyML" di masa depan.
+                </p>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-between items-center text-sm text-zinc-600">
+                <p>&copy; 2026 <span class="text-zinc-300">ilhamZen</span>. Built with Passion & Coffee.</p>
+                <div class="flex gap-4 mt-4 md:mt-0">
+                    <a href="https://github.com/ilhamZen" class="hover:text-accent transition-colors">GitHub Profile</a>
+                    <a href="#" class="hover:text-accent transition-colors">Back to Top</a>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- MODAL POPUP UNTUK GAMBAR (Hidden by default) -->
+    <div id="imageModal" class="modal fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-4" onclick="closeModal()">
+        <div class="relative max-w-5xl w-full">
+            <button class="absolute -top-10 right-0 text-white hover:text-accent text-2xl font-bold">&times; Close</button>
+            <img id="modalImage" src="" alt="Full size" class="w-full h-auto rounded-lg shadow-2xl border border-zinc-700">
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT DASAR UNTUK INTERAKSI -->
+    <script>
+        // Fungsi untuk membuka modal gambar
+        function openModal(imageSrc) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            modalImg.src = imageSrc;
+            modal.classList.add('active');
+        }
+
+        // Fungsi untuk menutup modal
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.remove('active');
+        }
+
+        // Menutup modal dengan tombol Escape keyboard
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
