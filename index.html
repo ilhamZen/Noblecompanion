@@ -1,418 +1,163 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NobleCompanion - R&D Portfolio</title>
-    
-    <!-- Tailwind CSS CDN -->
+    <title>Portofolio NobleCompanion</title>
+    <!-- Tailwind CSS via CDN (tetap dipakai agar rapi tapi simpel) -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Konfigurasi Tema Custom (Warna & Font) -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        background: '#09090b', // Latar belakang sangat gelap
-                        card: '#18181b',       // Warna dasar kartu
-                        border: '#27272a',     // Garis tepi tipis
-                        accent: '#22d3ee',     // Cyan untuk aksen teknologi
-                        accentHover: '#06b6d4' // Cyan lebih gelap untuk hover
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace']
-                    }
-                }
-            }
-        }
-    </script>
-
-    <!-- Google Fonts untuk tampilan yang lebih premium -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-
     <style>
-        /* CSS Tambahan untuk efek kaca dan animasi */
+        /* Style tambahan yang sangat minimalis */
         body {
-            background-color: #09090b;
-            color: #e4e4e7;
-            font-family: 'Inter', sans-serif;
+            background-color: #111; /* Hitam pekat biasa */
+            color: #ddd; /* Abu-abu terang */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
-        
-        .glass-card {
-            background: rgba(24, 24, 27, 0.6);
-            backdrop-filter: blur(12px);
-            border: 1px solid #27272a;
-            transition: all 0.3s ease;
+        .card {
+            background-color: #1a1a1a; /* Abu gelap */
+            border: 1px solid #333; /* Garis tepi tipis abu-abu */
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
         }
-
-        .glass-card:hover {
-            border-color: #22d3ee;
-            transform: translateY(-4px);
-            box-shadow: 0 10px 30px -10px rgba(34, 211, 238, 0.15);
+        h1, h2, h3 {
+            color: white;
         }
-
-        /* Animasi Modal Popup */
-        .modal-overlay {
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
+        a.button {
+            display: inline-block;
+            background-color: #333;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-right: 10px;
+            margin-top: 10px;
         }
-        .modal-overlay.active {
-            opacity: 1;
-            visibility: visible;
+        a.button:hover {
+            background-color: #444;
         }
-        
-        /* Animasi konten modal agar muncul dari bawah */
-        .modal-content {
-            transform: translateY(20px);
-            transition: transform 0.3s ease;
-        }
-        .modal-overlay.active .modal-content {
-            transform: translateY(0);
+        img {
+            max-width: 100%;
+            border-radius: 8px;
+            border: 1px solid #333;
         }
     </style>
 </head>
-<body class="antialiased selection:bg-accent selection:text-black">
+<body class="p-6 md:p-12 max-w-4xl mx-auto">
 
-    <!-- CONTAINER UTAMA -->
-    <main class="max-w-6xl mx-auto px-4 py-12 md:py-20">
+    <!-- HEADER SEDERHANA -->
+    <header class="mb-10 text-center">
+        <p class="text-sm text-gray-500 mb-2">Eksperimen Plugin Minecraft (Sudah Selesai)</p>
+        <h1 class="text-3xl font-bold mb-4">NobleCompanion</h1>
+        <p class="text-gray-400 max-w-xl mx-auto">
+            Ini adalah proyek iseng saya membuat AI lokal untuk Minecraft Paper/Purpur. 
+            Tujuannya cuma mau buktiin kalau AI bisa jalan offline tanpa internet di server game.
+        </p>
+        
+        <div class="mt-6 flex justify-center flex-wrap">
+            <a href="https://github.com/ilhamZen/Noblecompanion" target="_blank" class="button">Lihat Kode di GitHub</a>
+            <a href="https://github.com/ilhamZen/Noblecompanion/releases" target="_blank" class="button">Download File (.jar)</a>
+        </div>
+    </header>
 
-        <!-- BAGIAN 1: HEADER / HERO SECTION -->
-        <header class="mb-16 text-center md:text-left">
-            <!-- Lencana Status -->
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-mono text-accent mb-6">
-                <span class="relative flex h-2 w-2">
-                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
-                  <span class="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
-                </span>
-                ARCHIVED R&D PROTOTYPE • 100% OFFLINE AI
-            </div>
+    <!-- GAMBAR UTAMA -->
+    <section class="mb-10">
+        <img src="screenshots/pip_allay.png" alt="Tampilan Pip di Game" class="mx-auto shadow-lg">
+        <p class="text-center text-xs text-gray-600 mt-2">Tampilan karakter Pip (Allay) di dalam game</p>
+    </section>
 
-            <div class="grid md:grid-cols-2 gap-10 items-center">
-                <!-- Teks Judul -->
-                <div>
-                    <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-white mb-4">
-                        Noble<span class="text-accent">Companion</span>
-                    </h1>
-                    <p class="text-lg text-zinc-400 leading-relaxed mb-8">
-                        Dual-Brain Local AI Engine untuk Minecraft (Paper/Purpur 26.3 & Java 25) yang berjalan mandiri tanpa internet dan tanpa API berbayar.
-                    </p>
-                    
-                    <!-- Tombol Aksi -->
-                    <div class="flex flex-col sm:flex-row gap-4">
-                        <!-- Tombol GitHub (Tautan Diperbarui ke Repo Utama) -->
-                        <a href="https://github.com/ilhamZen/Noblecompanion" target="_blank" 
-                           class="px-6 py-3 bg-accent text-black font-semibold rounded-lg hover:bg-accentHover transition-colors text-center">
-                           Lihat Kode di GitHub
-                        </a>
-                        
-                        <!-- Tombol Unduh (Memicu Modal) -->
-                        <button onclick="openDownloadModal()" 
-                                class="px-6 py-3 bg-zinc-900 border border-zinc-700 text-zinc-300 font-medium rounded-lg hover:border-accent hover:text-white transition-colors flex items-center justify-center gap-2 group">
-                           <span>Unduh Rilis (.jar)</span>
-                           <svg class="w-4 h-4 group-hover:translate-y-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
-                        </button>
-                    </div>
-                </div>
+    <!-- STATISTIK SEDERHANA -->
+    <section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+        <div class="card text-center">
+            <div class="text-2xl font-bold text-white">71rb</div>
+            <div class="text-xs text-gray-500">Parameter AI</div>
+        </div>
+        <div class="card text-center">
+            <div class="text-2xl font-bold text-white">&lt; 1ms</div>
+            <div class="text-xs text-gray-500">Kecepatan Mikir</div>
+        </div>
+        <div class="card text-center">
+            <div class="text-2xl font-bold text-white">20 TPS</div>
+            <div class="text-xs text-gray-500">Server Tetap Lancar</div>
+        </div>
+        <div class="card text-center">
+            <div class="text-2xl font-bold text-white">Offline</div>
+            <div class="text-xs text-gray-500">Tanpa Internet</div>
+        </div>
+    </section>
 
-                <!-- Gambar Utama -->
-                <div class="relative group">
-                    <div class="absolute -inset-1 bg-gradient-to-r from-accent to-emerald-500 rounded-xl blur opacity-20 group-hover:opacity-40 transition duration-500"></div>
-                    <img src="screenshots/pip_allay.png" alt="Pip Allay Character" 
-                         class="relative rounded-xl border border-zinc-800 shadow-2xl w-full object-cover">
-                </div>
-            </div>
-        </header>
-
-        <!-- BAGIAN 2: BENTO GRID STATISTIK -->
-        <section class="mb-16">
-            <h2 class="text-2xl font-bold text-white mb-8 flex items-center gap-2">
-                <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
-                Benchmark & Spesifikasi
-            </h2>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                <!-- Kotak 1: Parameter -->
-                <div class="glass-card p-6 rounded-xl">
-                    <div class="text-zinc-500 text-sm font-mono mb-2">Total Parameters</div>
-                    <div class="text-3xl font-bold text-white">71.401</div>
-                    <div class="text-xs text-zinc-400 mt-2">12.390 World Model + 59.011 Speech Model</div>
-                </div>
-
-                <!-- Kotak 2: Kecepatan -->
-                <div class="glass-card p-6 rounded-xl">
-                    <div class="text-zinc-500 text-sm font-mono mb-2">Inference Speed</div>
-                    <div class="text-3xl font-bold text-accent">&lt; 1 ms</div>
-                    <div class="text-xs text-zinc-400 mt-2">~60 token/detik di GPU 4 GB VRAM</div>
-                </div>
-
-                <!-- Kotak 3: Stabilitas -->
-                <div class="glass-card p-6 rounded-xl">
-                    <div class="text-zinc-500 text-sm font-mono mb-2">Server Stability</div>
-                    <div class="text-3xl font-bold text-emerald-400">20.00 TPS</div>
-                    <div class="text-xs text-zinc-400 mt-2">~3.13 ms MSPT (Asynchronous)</div>
-                </div>
-
-                <!-- Kotak 4: Keamanan -->
-                <div class="glass-card p-6 rounded-xl">
-                    <div class="text-zinc-500 text-sm font-mono mb-2">Security Protocol</div>
-                    <div class="text-3xl font-bold text-white">AES-256</div>
-                    <div class="text-xs text-zinc-400 mt-2">Enkripsi Bobot In-Memory & 100% Offline</div>
-                </div>
-            </div>
-        </section>
-
-        <!-- BAGIAN 3: ARSITEKTUR DUAL-BRAIN -->
-        <section class="mb-16">
-            <h2 class="text-2xl font-bold text-white mb-8">Arsitektur Dual-Brain</h2>
-            
-            <!-- Diagram Arsitektur (Klik untuk Zoom) -->
-            <div class="mb-8 cursor-pointer group" onclick="openImageModal('screenshots/pip_architecture.png')">
-                <div class="relative overflow-hidden rounded-xl border border-zinc-800">
-                    <img src="screenshots/pip_architecture.png" alt="Diagram Arsitektur" class="w-full transition-transform duration-500 group-hover:scale-105">
-                    <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                        <span class="text-white font-medium flex items-center gap-2">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
-                            Klik untuk memperbesar diagram
-                        </span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Penjelasan Dua Otak -->
-            <div class="grid md:grid-cols-2 gap-6 mb-12">
-                <!-- Otak 1 -->
-                <div class="glass-card p-6 rounded-xl border-l-4 border-l-accent">
-                    <h3 class="text-xl font-bold text-white mb-3">Otak 1: World Model (INT8 ONNX)</h3>
-                    <p class="text-zinc-400 text-sm leading-relaxed">
-                        Membaca 66–70 telemetri dunia nyata tiap detik untuk memilih 18 aksi otonom (penyembuhan, mundur taktis, peringatan tenggelam) dilengkapi <span class="text-accent">safety floor</span> darurat.
-                    </p>
-                </div>
-
-                <!-- Otak 2 -->
-                <div class="glass-card p-6 rounded-xl border-l-4 border-l-emerald-500">
-                    <h3 class="text-xl font-bold text-white mb-3">Otak 2: Speech & Emotion Engine</h3>
-                    <p class="text-zinc-400 text-sm leading-relaxed">
-                        Menggunakan 32 output heads dan 8 suasana hati untuk merangkai kalimat responsif secara dinamis di atas 144 kerangka aman tata bahasa (FP32 ONNX).
-                    </p>
-                </div>
-            </div>
-
-            <!-- BAGIAN BARU: LOCAL TRAINING PIPELINE -->
-            <div class="mt-16">
-                <div class="flex items-center justify-between mb-6">
-                    <h2 class="text-2xl font-bold text-white">Local Training Pipeline</h2>
-                    <a href="https://github.com/ilhamZen/Noblecompanion/tree/main/ml" target="_blank" 
-                       class="text-xs font-mono text-accent hover:text-white transition-colors border border-accent/30 px-3 py-1 rounded-full hover:bg-accent/10">
-                       Lihat Source Code Training (ml/) →
-                    </a>
-                </div>
-
-                <div class="grid md:grid-cols-3 gap-4">
-                    <!-- Langkah 1 -->
-                    <div class="glass-card p-5 rounded-xl relative overflow-hidden group">
-                        <div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
-                            <svg class="w-12 h-12 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
-                        </div>
-                        <div class="text-accent font-mono text-xs mb-2">STEP 01</div>
-                        <h3 class="text-white font-bold mb-2">Local Training (ml/ — Python)</h3>
-                        <p class="text-xs text-zinc-400">
-                            Merancang dan melatih arsitektur World Model (12.390 param) & Speech Model (59.011 param) secara lokal di GPU menggunakan dataset telemetri Minecraft.
-                        </p>
-                    </div>
-
-                    <!-- Langkah 2 -->
-                    <div class="glass-card p-5 rounded-xl relative overflow-hidden group">
-                        <div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
-                            <svg class="w-12 h-12 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                        </div>
-                        <div class="text-accent font-mono text-xs mb-2">STEP 02</div>
-                        <h3 class="text-white font-bold mb-2">ONNX Export & Quantization</h3>
-                        <p class="text-xs text-zinc-400">
-                            Mengonversi bobot model ke format .onnx (INT8 & FP32) serta mengenkripsinya dengan AES-256-GCM agar ringan dan aman dari ekstraksi ilegal.
-                        </p>
-                    </div>
-
-                    <!-- Langkah 3 -->
-                    <div class="glass-card p-5 rounded-xl relative overflow-hidden group">
-                        <div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
-                            <svg class="w-12 h-12 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-                        </div>
-                        <div class="text-accent font-mono text-xs mb-2">STEP 03</div>
-                        <h3 class="text-white font-bold mb-2">Embedded Java Runtime (src/)</h3>
-                        <p class="text-xs text-zinc-400">
-                            Memuat model langsung ke memori plugin Paper/Purpur (Java 25) tanpa butuh bridge Python atau koneksi internet eksternal.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- BAGIAN 4: GALERI UJI COBA (IN-GAME) -->
-        <section class="mb-16">
-            <h2 class="text-2xl font-bold text-white mb-8">Galeri Uji Coba In-Game</h2>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Kartu Galeri 1 -->
-                <div class="glass-card rounded-xl overflow-hidden group">
-                    <div class="aspect-video overflow-hidden cursor-pointer" onclick="openImageModal('screenshots/pip_chat.png')">
-                        <img src="screenshots/pip_chat.png" alt="Chat Context" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                    </div>
-                    <div class="p-4">
-                        <h4 class="text-white font-semibold mb-1">Deteksi Konteks Proaktif</h4>
-                        <p class="text-xs text-zinc-500">Pip menyapa otomatis saat mendeteksi pemain berjalan sendirian.</p>
-                    </div>
-                </div>
-
-                <!-- Kartu Galeri 2 -->
-                <div class="glass-card rounded-xl overflow-hidden group">
-                    <div class="aspect-video overflow-hidden cursor-pointer" onclick="openImageModal('screenshots/pip_ghast_tps.png')">
-                        <img src="screenshots/pip_ghast_tps.png" alt="TPS Benchmark" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                    </div>
-                    <div class="p-4">
-                        <h4 class="text-white font-semibold mb-1">Benchmark Server</h4>
-                        <p class="text-xs text-zinc-500">Beban AI berjalan asynchronous menjaga server tetap 20.00 TPS.</p>
-                    </div>
-                </div>
-
-                <!-- Kartu Galeri 3 -->
-                <div class="glass-card rounded-xl overflow-hidden group">
-                    <div class="aspect-video overflow-hidden cursor-pointer" onclick="openImageModal('screenshots/pip_wheat_field.png')">
-                        <img src="screenshots/pip_wheat_field.png" alt="Survival Mode" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                    </div>
-                    <div class="p-4">
-                        <h4 class="text-white font-semibold mb-1">Integrasi Gameplay</h4>
-                        <p class="text-xs text-zinc-500">Pengujian pada mode survival dengan indikator stamina dan sistem RPG.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- BAGIAN 5: CATATAN KEJUJURAN & FOOTER -->
-        <footer class="border-t border-zinc-800 pt-10 pb-6">
-            <div class="glass-card p-6 rounded-xl mb-8 bg-zinc-900/50">
-                <h3 class="text-lg font-bold text-white mb-2">Catatan Eksperimen R&D</h3>
-                <p class="text-sm text-zinc-400 leading-relaxed">
-                    Proyek ini berhasil membuktikan bahwa AI lokal terenkripsi dapat berjalan di bawah 1 ms inferensi time. Namun, perlu dicatat bahwa ukuran model speech sebesar 59K parameter masih memiliki keterbatasan dalam variasi kosakata kompleks dibandingkan model cloud besar. Ini adalah fondasi untuk pengembangan "TinyML" di masa depan.
+    <!-- PENJELASAN CARA KERJA -->
+    <section class="mb-10">
+        <h2 class="text-xl font-bold mb-4 border-b border-gray-800 pb-2">Cara Kerjanya</h2>
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="card">
+                <h3 class="font-bold mb-2">1. Otak Dunia (World Model)</h3>
+                <p class="text-sm text-gray-400">
+                    AI ini membaca data game setiap detik (seperti nyawa player, posisi zombie, cahaya). 
+                    Dari data itu, dia memutuskan mau ngapain (misal: heal, kabur, atau diam).
                 </p>
             </div>
-
-            <div class="flex flex-col md:flex-row justify-between items-center text-sm text-zinc-600">
-                <p>&copy; 2026 <span class="text-zinc-300">ilhamZen</span>. Built with Passion & Coffee.</p>
-                <div class="flex gap-4 mt-4 md:mt-0">
-                    <a href="https://github.com/ilhamZen" class="hover:text-accent transition-colors">GitHub Profile</a>
-                    <a href="#" class="hover:text-accent transition-colors">Back to Top</a>
-                </div>
-            </div>
-        </footer>
-
-    </main>
-
-    <!-- MODAL POPUP UNTUK GAMBAR (Hidden by default) -->
-    <div id="imageModal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-4" onclick="closeImageModal()">
-        <div class="relative max-w-5xl w-full" onclick="event.stopPropagation()">
-            <button onclick="closeImageModal()" class="absolute -top-10 right-0 text-white hover:text-accent text-2xl font-bold">&times; Close</button>
-            <img id="modalImage" src="" alt="Full size" class="w-full h-auto rounded-lg shadow-2xl border border-zinc-700">
-        </div>
-    </div>
-
-    <!-- MODAL PILIHAN UNDUAHAN (Download Options) -->
-    <div id="downloadModal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4" onclick="closeDownloadModal()">
-        <!-- Konten Modal -->
-        <div class="modal-content glass-card w-full max-w-2xl rounded-2xl p-6 md:p-8 relative" onclick="event.stopPropagation()">
-            
-            <!-- Header Modal -->
-            <div class="flex justify-between items-start mb-6">
-                <div>
-                    <h3 class="text-2xl font-bold text-white">Pilih Versi Unduhan</h3>
-                    <p class="text-sm text-zinc-400 mt-1">Pastikan server Anda menggunakan PurpurMC 26.3+ atau PaperMC terbaru.</p>
-                </div>
-                <button onclick="closeDownloadModal()" class="text-zinc-500 hover:text-white transition-colors p-1">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-                </button>
-            </div>
-
-            <!-- Pilihan Unduhan (Grid Responsif) -->
-            <div class="grid md:grid-cols-2 gap-4">
-                
-                <!-- Opsi 1: Fat JAR (Rekomendasi) -->
-                <a href="https://github.com/ilhamZen/Noblecompanion/releases/download/v1.0.0/NobleCompanion-fat.jar" 
-                   class="group block p-5 rounded-xl border border-zinc-700 bg-zinc-900/50 hover:border-accent hover:bg-zinc-900 transition-all">
-                    <div class="flex justify-between items-start mb-3">
-                        <span class="px-2 py-1 rounded text-[10px] font-bold bg-accent/10 text-accent border border-accent/20 uppercase tracking-wide">Standalone • Siap Pakai</span>
-                        <svg class="w-5 h-5 text-zinc-500 group-hover:text-accent transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-                    </div>
-                    <h4 class="text-lg font-bold text-white mb-2 group-hover:text-accent transition-colors">NobleCompanion Fat JAR</h4>
-                    <p class="text-xs text-zinc-400 leading-relaxed">
-                        Versi lengkap (All-in-One). Sudah termasuk pustaka ONNX Runtime dan seluruh dependensi di dalamnya. Siap langsung ditaruh di folder plugins/ server.
-                    </p>
-                    <div class="mt-4 text-xs font-mono text-accent opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
-                        Download Sekarang <span class="text-lg">→</span>
-                    </div>
-                </a>
-
-                <!-- Opsi 2: Slim JAR (Ringan) -->
-                <a href="https://github.com/ilhamZen/Noblecompanion/releases/download/v1.0.0/NobleCompanion-slim.jar" 
-                   class="group block p-5 rounded-xl border border-zinc-700 bg-zinc-900/50 hover:border-emerald-500 hover:bg-zinc-900 transition-all">
-                    <div class="flex justify-between items-start mb-3">
-                        <span class="px-2 py-1 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 uppercase tracking-wide">Lightweight • Core Only</span>
-                        <svg class="w-5 h-5 text-zinc-500 group-hover:text-emerald-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-                    </div>
-                    <h4 class="text-lg font-bold text-white mb-2 group-hover:text-emerald-400 transition-colors">NobleCompanion Slim JAR</h4>
-                    <p class="text-xs text-zinc-400 leading-relaxed">
-                        Ukuran berkas jauh lebih kecil (hanya kode inti plugin). Cocok jika dependensi pustaka sudah tersedia terpisah di server atau untuk pengguna advanced.
-                    </p>
-                    <div class="mt-4 text-xs font-mono text-emerald-400 opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
-                        Download Sekarang <span class="text-lg">→</span>
-                    </div>
-                </a>
-
-            </div>
-            
-            <!-- Footer Modal -->
-            <div class="mt-6 pt-4 border-t border-zinc-800 text-center">
-                <p class="text-[10px] text-zinc-600">
-                    Dengan mengunduh, Anda menyetujui lisensi open-source proyek ini. Gunakan dengan risiko sendiri.
+            <div class="card">
+                <h3 class="font-bold mb-2">2. Otak Bicara (Speech Model)</h3>
+                <p class="text-sm text-gray-400">
+                    Menggunakan model kecil (SmolLM) yang sudah dilatih supaya bisa ngomong singkat. 
+                    Dia punya kepribadian tsundere (galak tapi perhatian), tapi ya namanya juga AI kecil, kadang masih aneh.
                 </p>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- JAVASCRIPT DASAR UNTUK INTERAKSI -->
-    <script>
-        // --- Logika Modal Gambar ---
-        function openImageModal(imageSrc) {
-            const modal = document.getElementById('imageModal');
-            const modalImg = document.getElementById('modalImage');
-            modalImg.src = imageSrc;
-            modal.classList.add('active');
-        }
+    <!-- BAGIAN JUJUR: KEKURANGAN & FITUR FAVORIT -->
+    <section class="mb-10 bg-[#151515] p-6 rounded-lg border border-dashed border-gray-700">
+        <h2 class="text-xl font-bold mb-4 text-yellow-500">Catatan Jujur (Kekurangan & Kelebihan)</h2>
+        
+        <div class="space-y-4 text-sm leading-relaxed text-gray-300">
+            <p>
+                Saya harus jujur soal hasil akhirnya. 
+                <strong>Kekurangan yang ada pada dalam plugins ini adalah AI-nya kadang terlalu kaku dalam berbicara.</strong> 
+                Terus yang paling parah, 
+                <strong>saat AI-nya panik disaat pemain dikepung zombie atau dalam bahaya, AI akan mulai berisik dengan berteriak 'minecraft:entity.ghast.hurt' berkali-kali, dan itu mengganggu banget.</strong>
+            </p>
+            
+            <p>
+                Selain itu, 
+                <strong>AI-nya tidak pernah mengikuti pemain.</strong> Entah kenapa, saya sudah coba memperbaiki kodingan pathfinding-nya tapi hasilnya nihil. Dia lebih suka diam di tempat atau terbang muter-muter sendiri.
+            </p>
 
-        function closeImageModal() {
-            const modal = document.getElementById('imageModal');
-            modal.classList.remove('active');
-        }
+            <hr class="border-gray-800 my-4">
 
-        // --- Logika Modal Unduhan ---
-        function openDownloadModal() {
-            const modal = document.getElementById('downloadModal');
-            modal.classList.add('active');
-        }
+            <p>
+                Tapi dibalik semua kekurangan itu, 
+                <strong>ada fitur yang aku suka dari plugins ini! Yaitu AI akan memberikan bantuan seperti effect kepada player saat darah di bawah 30%.</strong> 
+                Jadi pas kita sekarat, dia bakal otomatis kasih Regeneration atau Absorption biar kita gak mati. Itu momen yang bikin ngerasa "wah, dia peduli juga ternyata".
+            </p>
+        </div>
+    </section>
 
-        function closeDownloadModal() {
-            const modal = document.getElementById('downloadModal');
-            modal.classList.remove('active');
-        }
+    <!-- GALERI SCREENSHOT -->
+    <section class="mb-10">
+        <h2 class="text-xl font-bold mb-4">Screenshot Uji Coba</h2>
+        <div class="grid md:grid-cols-3 gap-4">
+            <div>
+                <img src="screenshots/pip_chat.png" alt="Chat">
+                <p class="text-xs text-gray-500 mt-1">Lagi ngobrol (kadang nyambung, kadang enggak)</p>
+            </div>
+            <div>
+                <img src="screenshots/pip_ghast_tps.png" alt="TPS">
+                <p class="text-xs text-gray-500 mt-1">Server tetap 20 TPS meski AI mikir</p>
+            </div>
+            <div>
+                <img src="screenshots/pip_wheat_field.png" alt="Field">
+                <p class="text-xs text-gray-500 mt-1">Lagi nemenin farming (kalau mau ngikut)</p>
+            </div>
+        </div>
+    </section>
 
-        // Menutup semua modal dengan tombol Escape keyboard
-        document.addEventListener('keydown', function(event) {
-            if (event.key === "Escape") {
-                closeImageModal();
-                closeDownloadModal();
-            }
-        });
-    </script>
+    <!-- FOOTER -->
+    <footer class="text-center text-xs text-gray-600 py-6 border-t border-gray-900">
+        <p>Dibuat oleh ilhamZen sebagai bahan belajar coding Java & AI.</p>
+        <p class="mt-1">Kode sumber terbuka di GitHub: <a href="https://github.com/ilhamZen/Noblecompanion" class="underline hover:text-white">ilhamZen/Noblecompanion</a></p>
+    </footer>
+
 </body>
 </html>
