@@ -54,14 +54,23 @@
         }
 
         /* Animasi Modal Popup */
-        .modal {
+        .modal-overlay {
             opacity: 0;
             visibility: hidden;
-            transition: opacity 0.3s ease;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
         }
-        .modal.active {
+        .modal-overlay.active {
             opacity: 1;
             visibility: visible;
+        }
+        
+        /* Animasi konten modal agar muncul dari bawah */
+        .modal-content {
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
         }
     </style>
 </head>
@@ -93,12 +102,17 @@
                     
                     <!-- Tombol Aksi -->
                     <div class="flex flex-col sm:flex-row gap-4">
-                        <a href="https://github.com/ilhamZen/ilham-portofolio-mungkin" target="_blank" 
+                        <!-- Tombol GitHub (Tautan Diperbarui) -->
+                        <a href="https://github.com/ilhamZen/ilhamZen.github.io" target="_blank" 
                            class="px-6 py-3 bg-accent text-black font-semibold rounded-lg hover:bg-accentHover transition-colors text-center">
                            Lihat Kode di GitHub
                         </a>
-                        <button class="px-6 py-3 bg-zinc-900 border border-zinc-700 text-zinc-300 font-medium rounded-lg hover:border-accent hover:text-white transition-colors">
-                           Unduh Rilis (.jar)
+                        
+                        <!-- Tombol Unduh (Memicu Modal) -->
+                        <button onclick="openDownloadModal()" 
+                                class="px-6 py-3 bg-zinc-900 border border-zinc-700 text-zinc-300 font-medium rounded-lg hover:border-accent hover:text-white transition-colors flex items-center justify-center gap-2 group">
+                           <span>Unduh Rilis (.jar)</span>
+                           <svg class="w-4 h-4 group-hover:translate-y-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
                         </button>
                     </div>
                 </div>
@@ -155,7 +169,7 @@
             <h2 class="text-2xl font-bold text-white mb-8">Arsitektur Dual-Brain</h2>
             
             <!-- Diagram Arsitektur (Klik untuk Zoom) -->
-            <div class="mb-8 cursor-pointer group" onclick="openModal('screenshots/pip_architecture.png')">
+            <div class="mb-8 cursor-pointer group" onclick="openImageModal('screenshots/pip_architecture.png')">
                 <div class="relative overflow-hidden rounded-xl border border-zinc-800">
                     <img src="screenshots/pip_architecture.png" alt="Diagram Arsitektur" class="w-full transition-transform duration-500 group-hover:scale-105">
                     <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
@@ -194,7 +208,7 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <!-- Kartu Galeri 1 -->
                 <div class="glass-card rounded-xl overflow-hidden group">
-                    <div class="aspect-video overflow-hidden cursor-pointer" onclick="openModal('screenshots/pip_chat.png')">
+                    <div class="aspect-video overflow-hidden cursor-pointer" onclick="openImageModal('screenshots/pip_chat.png')">
                         <img src="screenshots/pip_chat.png" alt="Chat Context" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
                     </div>
                     <div class="p-4">
@@ -205,7 +219,7 @@
 
                 <!-- Kartu Galeri 2 -->
                 <div class="glass-card rounded-xl overflow-hidden group">
-                    <div class="aspect-video overflow-hidden cursor-pointer" onclick="openModal('screenshots/pip_ghast_tps.png')">
+                    <div class="aspect-video overflow-hidden cursor-pointer" onclick="openImageModal('screenshots/pip_ghast_tps.png')">
                         <img src="screenshots/pip_ghast_tps.png" alt="TPS Benchmark" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
                     </div>
                     <div class="p-4">
@@ -216,7 +230,7 @@
 
                 <!-- Kartu Galeri 3 -->
                 <div class="glass-card rounded-xl overflow-hidden group">
-                    <div class="aspect-video overflow-hidden cursor-pointer" onclick="openModal('screenshots/pip_wheat_field.png')">
+                    <div class="aspect-video overflow-hidden cursor-pointer" onclick="openImageModal('screenshots/pip_wheat_field.png')">
                         <img src="screenshots/pip_wheat_field.png" alt="Survival Mode" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
                     </div>
                     <div class="p-4">
@@ -248,33 +262,106 @@
     </main>
 
     <!-- MODAL POPUP UNTUK GAMBAR (Hidden by default) -->
-    <div id="imageModal" class="modal fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-4" onclick="closeModal()">
-        <div class="relative max-w-5xl w-full">
-            <button class="absolute -top-10 right-0 text-white hover:text-accent text-2xl font-bold">&times; Close</button>
+    <div id="imageModal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-4" onclick="closeImageModal()">
+        <div class="relative max-w-5xl w-full" onclick="event.stopPropagation()">
+            <button onclick="closeImageModal()" class="absolute -top-10 right-0 text-white hover:text-accent text-2xl font-bold">&times; Close</button>
             <img id="modalImage" src="" alt="Full size" class="w-full h-auto rounded-lg shadow-2xl border border-zinc-700">
+        </div>
+    </div>
+
+    <!-- MODAL PILIHAN UNDUAHAN (Download Options) -->
+    <div id="downloadModal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4" onclick="closeDownloadModal()">
+        <!-- Konten Modal -->
+        <div class="modal-content glass-card w-full max-w-2xl rounded-2xl p-6 md:p-8 relative" onclick="event.stopPropagation()">
+            
+            <!-- Header Modal -->
+            <div class="flex justify-between items-start mb-6">
+                <div>
+                    <h3 class="text-2xl font-bold text-white">Pilih Versi Unduhan</h3>
+                    <p class="text-sm text-zinc-400 mt-1">Pastikan server Anda menggunakan PurpurMC 26.3+ atau PaperMC terbaru.</p>
+                </div>
+                <button onclick="closeDownloadModal()" class="text-zinc-500 hover:text-white transition-colors p-1">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Pilihan Unduhan (Grid Responsif) -->
+            <div class="grid md:grid-cols-2 gap-4">
+                
+                <!-- Opsi 1: Fat JAR (Rekomendasi) -->
+                <a href="https://github.com/ilhamZen/ilhamZen.github.io/releases/download/v1.0.0/NobleCompanion-fat.jar" 
+                   class="group block p-5 rounded-xl border border-zinc-700 bg-zinc-900/50 hover:border-accent hover:bg-zinc-900 transition-all">
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="px-2 py-1 rounded text-[10px] font-bold bg-accent/10 text-accent border border-accent/20 uppercase tracking-wide">Standalone • Siap Pakai</span>
+                        <svg class="w-5 h-5 text-zinc-500 group-hover:text-accent transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-2 group-hover:text-accent transition-colors">NobleCompanion Fat JAR</h4>
+                    <p class="text-xs text-zinc-400 leading-relaxed">
+                        Versi lengkap (All-in-One). Sudah termasuk pustaka ONNX Runtime dan seluruh dependensi di dalamnya. Siap langsung ditaruh di folder plugins/ server.
+                    </p>
+                    <div class="mt-4 text-xs font-mono text-accent opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
+                        Download Sekarang <span class="text-lg">→</span>
+                    </div>
+                </a>
+
+                <!-- Opsi 2: Slim JAR (Ringan) -->
+                <a href="https://github.com/ilhamZen/ilhamZen.github.io/releases/download/v1.0.0/NobleCompanion-slim.jar" 
+                   class="group block p-5 rounded-xl border border-zinc-700 bg-zinc-900/50 hover:border-emerald-500 hover:bg-zinc-900 transition-all">
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="px-2 py-1 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 uppercase tracking-wide">Lightweight • Core Only</span>
+                        <svg class="w-5 h-5 text-zinc-500 group-hover:text-emerald-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-2 group-hover:text-emerald-400 transition-colors">NobleCompanion Slim JAR</h4>
+                    <p class="text-xs text-zinc-400 leading-relaxed">
+                        Ukuran berkas jauh lebih kecil (hanya kode inti plugin). Cocok jika dependensi pustaka sudah tersedia terpisah di server atau untuk pengguna advanced.
+                    </p>
+                    <div class="mt-4 text-xs font-mono text-emerald-400 opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
+                        Download Sekarang <span class="text-lg">→</span>
+                    </div>
+                </a>
+
+            </div>
+            
+            <!-- Footer Modal -->
+            <div class="mt-6 pt-4 border-t border-zinc-800 text-center">
+                <p class="text-[10px] text-zinc-600">
+                    Dengan mengunduh, Anda menyetujui lisensi open-source proyek ini. Gunakan dengan risiko sendiri.
+                </p>
+            </div>
         </div>
     </div>
 
     <!-- JAVASCRIPT DASAR UNTUK INTERAKSI -->
     <script>
-        // Fungsi untuk membuka modal gambar
-        function openModal(imageSrc) {
+        // --- Logika Modal Gambar ---
+        function openImageModal(imageSrc) {
             const modal = document.getElementById('imageModal');
             const modalImg = document.getElementById('modalImage');
             modalImg.src = imageSrc;
             modal.classList.add('active');
         }
 
-        // Fungsi untuk menutup modal
-        function closeModal() {
+        function closeImageModal() {
             const modal = document.getElementById('imageModal');
             modal.classList.remove('active');
         }
 
-        // Menutup modal dengan tombol Escape keyboard
+        // --- Logika Modal Unduhan ---
+        function openDownloadModal() {
+            const modal = document.getElementById('downloadModal');
+            modal.classList.add('active');
+        }
+
+        function closeDownloadModal() {
+            const modal = document.getElementById('downloadModal');
+            modal.classList.remove('active');
+        }
+
+        // Menutup semua modal dengan tombol Escape keyboard
         document.addEventListener('keydown', function(event) {
             if (event.key === "Escape") {
-                closeModal();
+                closeImageModal();
+                closeDownloadModal();
             }
         });
     </script>
