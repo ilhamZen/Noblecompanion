@@ -102,8 +102,8 @@
                     
                     <!-- Tombol Aksi -->
                     <div class="flex flex-col sm:flex-row gap-4">
-                        <!-- Tombol GitHub (Tautan Diperbarui) -->
-                        <a href="https://github.com/ilhamZen/ilhamZen.github.io" target="_blank" 
+                        <!-- Tombol GitHub (Tautan Diperbarui ke Repo Utama) -->
+                        <a href="https://github.com/ilhamZen/Noblecompanion" target="_blank" 
                            class="px-6 py-3 bg-accent text-black font-semibold rounded-lg hover:bg-accentHover transition-colors text-center">
                            Lihat Kode di GitHub
                         </a>
@@ -182,7 +182,7 @@
             </div>
 
             <!-- Penjelasan Dua Otak -->
-            <div class="grid md:grid-cols-2 gap-6">
+            <div class="grid md:grid-cols-2 gap-6 mb-12">
                 <!-- Otak 1 -->
                 <div class="glass-card p-6 rounded-xl border-l-4 border-l-accent">
                     <h3 class="text-xl font-bold text-white mb-3">Otak 1: World Model (INT8 ONNX)</h3>
@@ -197,6 +197,55 @@
                     <p class="text-zinc-400 text-sm leading-relaxed">
                         Menggunakan 32 output heads dan 8 suasana hati untuk merangkai kalimat responsif secara dinamis di atas 144 kerangka aman tata bahasa (FP32 ONNX).
                     </p>
+                </div>
+            </div>
+
+            <!-- BAGIAN BARU: LOCAL TRAINING PIPELINE -->
+            <div class="mt-16">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold text-white">Local Training Pipeline</h2>
+                    <a href="https://github.com/ilhamZen/Noblecompanion/tree/main/ml" target="_blank" 
+                       class="text-xs font-mono text-accent hover:text-white transition-colors border border-accent/30 px-3 py-1 rounded-full hover:bg-accent/10">
+                       Lihat Source Code Training (ml/) →
+                    </a>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-4">
+                    <!-- Langkah 1 -->
+                    <div class="glass-card p-5 rounded-xl relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
+                            <svg class="w-12 h-12 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                        </div>
+                        <div class="text-accent font-mono text-xs mb-2">STEP 01</div>
+                        <h3 class="text-white font-bold mb-2">Local Training (ml/ — Python)</h3>
+                        <p class="text-xs text-zinc-400">
+                            Merancang dan melatih arsitektur World Model (12.390 param) & Speech Model (59.011 param) secara lokal di GPU menggunakan dataset telemetri Minecraft.
+                        </p>
+                    </div>
+
+                    <!-- Langkah 2 -->
+                    <div class="glass-card p-5 rounded-xl relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
+                            <svg class="w-12 h-12 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                        </div>
+                        <div class="text-accent font-mono text-xs mb-2">STEP 02</div>
+                        <h3 class="text-white font-bold mb-2">ONNX Export & Quantization</h3>
+                        <p class="text-xs text-zinc-400">
+                            Mengonversi bobot model ke format .onnx (INT8 & FP32) serta mengenkripsinya dengan AES-256-GCM agar ringan dan aman dari ekstraksi ilegal.
+                        </p>
+                    </div>
+
+                    <!-- Langkah 3 -->
+                    <div class="glass-card p-5 rounded-xl relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
+                            <svg class="w-12 h-12 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                        </div>
+                        <div class="text-accent font-mono text-xs mb-2">STEP 03</div>
+                        <h3 class="text-white font-bold mb-2">Embedded Java Runtime (src/)</h3>
+                        <p class="text-xs text-zinc-400">
+                            Memuat model langsung ke memori plugin Paper/Purpur (Java 25) tanpa butuh bridge Python atau koneksi internet eksternal.
+                        </p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -289,7 +338,7 @@
             <div class="grid md:grid-cols-2 gap-4">
                 
                 <!-- Opsi 1: Fat JAR (Rekomendasi) -->
-                <a href="https://github.com/ilhamZen/ilhamZen.github.io/releases/download/v1.0.0/NobleCompanion-fat.jar" 
+                <a href="https://github.com/ilhamZen/Noblecompanion/releases/download/v1.0.0/NobleCompanion-fat.jar" 
                    class="group block p-5 rounded-xl border border-zinc-700 bg-zinc-900/50 hover:border-accent hover:bg-zinc-900 transition-all">
                     <div class="flex justify-between items-start mb-3">
                         <span class="px-2 py-1 rounded text-[10px] font-bold bg-accent/10 text-accent border border-accent/20 uppercase tracking-wide">Standalone • Siap Pakai</span>
@@ -305,7 +354,7 @@
                 </a>
 
                 <!-- Opsi 2: Slim JAR (Ringan) -->
-                <a href="https://github.com/ilhamZen/ilhamZen.github.io/releases/download/v1.0.0/NobleCompanion-slim.jar" 
+                <a href="https://github.com/ilhamZen/Noblecompanion/releases/download/v1.0.0/NobleCompanion-slim.jar" 
                    class="group block p-5 rounded-xl border border-zinc-700 bg-zinc-900/50 hover:border-emerald-500 hover:bg-zinc-900 transition-all">
                     <div class="flex justify-between items-start mb-3">
                         <span class="px-2 py-1 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 uppercase tracking-wide">Lightweight • Core Only</span>
